@@ -1,932 +1,596 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Stefano Berti</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stefano Berti — Robot Learning &amp; Perception</title>
+  <meta name="description" content="Stefano Berti, PhD — robot learning and computer vision researcher at the Italian Institute of Technology. Perception and learning systems for humanoid robots: 3D human pose, few-shot and open-set action recognition, vision-language models, VLA policies with touch.">
+  <meta name="author" content="Stefano Berti">
+  <meta name="theme-color" content="#f6f6f3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a0c0f" media="(prefers-color-scheme: dark)">
 
-  <!--
-    - favicon
-  -->
-  <link rel="icon" href="./assets/images/logo.svg?v=2024011308" type="image/svg+xml">
-  <link rel="shortcut icon" href="./assets/images/logo.svg?v=2024011308" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="./assets/images/logo.svg?v=2024011308">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Stefano Berti — Robot Learning &amp; Perception">
+  <meta property="og:description" content="PhD in robotics (IIT). I build perception and learning systems that run on real humanoid robots.">
+  <meta property="og:url" content="https://steb6.github.io/">
+  <meta property="og:image" content="https://steb6.github.io/assets/images/my-avatar.jpg">
+  <meta name="twitter:card" content="summary">
 
-  <!--
-    - custom css link
-  -->
-  <link rel="stylesheet" href="./assets/css/style.css?v=2024011308">
-
-  <!--
-    - google font link
-  -->
+  <link rel="icon" href="./assets/images/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/main.css?v=20261130">
 
-  <!--
-    - MIDI player scripts
-  -->
-  <script src="https://unpkg.com/tone@14.7.58/build/Tone.js"></script>
-  <script src="https://unpkg.com/@magenta/music@1.21.0/es6/core.js"></script>
-  <script src="https://unpkg.com/html-midi-player@1.5.0"></script>
+  <script>
+    /* apply saved theme before paint */
+    try { var t = localStorage.getItem('theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Stefano Berti",
+    "jobTitle": "Postdoctoral Researcher — Robot Learning & Perception",
+    "affiliation": { "@type": "Organization", "name": "Istituto Italiano di Tecnologia" },
+    "alumniOf": ["University of Genoa", "University of Pisa"],
+    "address": { "@type": "PostalAddress", "addressLocality": "Genoa", "addressCountry": "IT" },
+    "url": "https://steb6.github.io/",
+    "sameAs": [
+      "https://scholar.google.com/citations?user=wJ_9K6UAAAAJ",
+      "https://github.com/steb6",
+      "https://www.linkedin.com/in/stefano-berti-720217128/",
+      "https://orcid.org/0009-0002-0906-2251",
+      "https://openreview.net/profile?id=~Stefano_Berti1"
+    ]
+  }
+  </script>
 </head>
 
 <body>
+  <a class="skip" href="#main">Skip to content</a>
 
-  <!--
-    - #MAIN
-  -->
-
-  <main>
-
-    <!--
-      - #SIDEBAR
-    -->
-
-    <aside class="sidebar" data-sidebar>
-
-      <div class="sidebar-info">
-
-        <figure class="avatar-box">
-          <img src="./assets/images/my-avatar.jpg" alt="Stefano Berti" width="80" class="publication-img-clickable" data-popup-img="./assets/images/my-avatar.jpg">
-        </figure>
-
-        <div class="info-content">
-          <h1 class="name" title="Stefano Berti">Stefano Berti</h1>
-
-          <p class="title">PhD student</p>
-        </div>
-
-        <button class="info_more-btn" data-sidebar-btn>
-          <span>Show Contacts</span>
-
-          <ion-icon name="chevron-down"></ion-icon>
-        </button>
-
-      </div>
-
-      <div class="sidebar-info_more">
-
-        <div class="separator"></div>
-
-        <ul class="contacts-list">
-
-          <li class="contact-item">
-
-            <div class="icon-box">
-              <ion-icon name="mail-outline"></ion-icon>
-            </div>
-
-            <div class="contact-info">
-              <p class="contact-title">Email</p>
-
-              <a href="mailto:berti.ste@hotmail.it" class="contact-link">berti.ste@hotmail.it</a>
-            </div>
-
-          </li>
-
-          <li class="contact-item">
-
-            <div class="icon-box">
-              <ion-icon name="phone-portrait-outline"></ion-icon>
-            </div>
-
-            <div class="contact-info">
-              <p class="contact-title">Phone</p>
-
-              <a href="tel:+393408580424" class="contact-link">+39 340 858 0424</a>
-            </div>
-
-          </li>
-
-          <li class="contact-item">
-
-            <div class="icon-box">
-              <ion-icon name="calendar-outline"></ion-icon>
-            </div>
-
-            <div class="contact-info">
-              <p class="contact-title">Birthday</p>
-
-              <time datetime="1996-12-08">December 8, 1996</time>
-            </div>
-
-          </li>
-
-          <li class="contact-item">
-
-            <div class="icon-box">
-              <ion-icon name="location-outline"></ion-icon>
-            </div>
-
-            <div class="contact-info">
-              <p class="contact-title">Location</p>
-
-              <address>Genova, ITALY</address>
-            </div>
-
-          </li>
-
-        </ul>
-
-        <div class="separator"></div>
-
-        <ul class="social-list">
-
-          <li class="social-item">
-            <a href="https://www.linkedin.com/in/stefano-berti-720217128/" target="_blank" class="social-link">
-              <ion-icon name="logo-linkedin"></ion-icon>
-            </a>
-          </li>
-
-          <li class="social-item">
-            <a href="https://www.facebook.com/stefano.berti.75" target="_blank" class="social-link">
-              <ion-icon name="logo-facebook"></ion-icon>
-            </a>
-          </li>
-
-          <li class="social-item">
-            <a href="https://www.instagram.com/ste_berti/" target="_blank" class="social-link">
-              <ion-icon name="logo-instagram"></ion-icon>
-            </a>
-          </li>
-
-          <li class="social-item">
-            <a href="https://scholar.google.com/citations?user=wJ_9K6UAAAAJ&hl=it&oi=ao" target="_blank" class="social-link">
-              <ion-icon name="school-outline"></ion-icon>
-            </a>
-          </li>
-
-          <li class="social-item">
-            <a href="https://www.iit.it/it/people-details/-/people/stefano-berti" target="_blank" class="social-link">
-              <ion-icon name="business-outline"></ion-icon>
-            </a>
-          </li>
-
-          <li class="social-item">
-            <a href="https://openreview.net/profile?id=~Stefano_Berti1" target="_blank" class="social-link">
-              <ion-icon name="document-text-outline"></ion-icon>
-            </a>
-          </li>
-
-        </ul>
-
-      </div>
-
-    </aside>
-
-
-
-
-
-    <!--
-      - #main-content
-    -->
-
-    <div class="main-content">
-
-      <!--
-        - #NAVBAR
-      -->
-
-      <nav class="navbar">
-
-        <ul class="navbar-list">
-
-          <li class="navbar-item">
-            <button class="navbar-link  active" data-nav-link>About</button>
-          </li>
-
-          <li class="navbar-item">
-            <button class="navbar-link" data-nav-link>Resume</button>
-          </li>
-
-          <li class="navbar-item">
-            <button class="navbar-link" data-nav-link>Publications</button>
-          </li>
-
-          <li class="navbar-item">
-            <button class="navbar-link" data-nav-link>Contact</button>
-          </li>
-
-        </ul>
-
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="top">
+    <div class="nav__inner wrap">
+      <a class="brand" href="#top" aria-label="Stefano Berti, home">
+        <span class="brand__mark" aria-hidden="true">SB</span>
+        <span class="brand__name">Stefano Berti</span>
+      </a>
+      <nav class="nav__links" aria-label="Sections">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#research">Research</a>
+        <a href="#publications">Publications</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
       </nav>
-
-
-
-
-
-      <!--
-        - #ABOUT
-      -->
-
-      <article class="about  active" data-page="about">
-
-        <header>
-          <h2 class="h2 article-title">About me</h2>
-        </header>
-
-        <section class="about-text">
-          <p>
-            I am a PhD student at the <a href="https://www.iit.it/it/home">Italian Institute of Technology (IIT)</a>,
-            working in the <a href="https://hsp.iit.it/">Humanoid Sensing and Perception lab.</a>
-          </p>
-
-          <p>
-            I have a strong background in computer science and machine learning, with a specialization in computer vision and robotics. 
-            My PhD research focuses on enabling robots to adapt their understanding of humans to new environments with minimal supervision, 
-            requiring only a few demonstrations.
-          </p>
-        </section>
-
-        <!--
-          - Areas of Specialization
-        -->
-        <section class="specialization">
-          <h3 class="h3 section-title">Areas of Specialization</h3>
-          <div class="specialization-list">
-            <span class="specialization-item">Deep Learning</span>
-            <span class="specialization-item">Robotic Vision</span>
-            <span class="specialization-item">Human-Robot Interaction</span>
-            <span class="specialization-item">Few-Shot Learning</span>
-            <span class="specialization-item">Open-Set Recognition</span>
-            <span class="specialization-item">Action Recognition</span>
-            <span class="specialization-item">Vision-Language Model Personalization</span>
-            <span class="specialization-item">Music Generation</span>
-          </div>
-        </section>
-
-        <!--
-          - Technical Knowledge
-        -->
-        <section class="technical-skills">
-          <h3 class="h3 section-title">Technical Knowledge</h3>
-          <ul class="skills-list">
-            <li class="skill-item">
-              <div class="skill-title-wrapper">
-                <h5 class="h5 skill-title">PyTorch</h5>
-              </div>
-            </li>
-            <li class="skill-item">
-              <div class="skill-title-wrapper">
-                <h5 class="h5 skill-title">Git</h5>
-              </div>
-            </li>
-            <li class="skill-item">
-              <div class="skill-title-wrapper">
-                <h5 class="h5 skill-title">Pandas</h5>
-              </div>
-            </li>
-            <li class="skill-item">
-              <div class="skill-title-wrapper">
-                <h5 class="h5 skill-title">OpenCV</h5>
-              </div>
-            </li>
-            <li class="skill-item">
-              <div class="skill-title-wrapper">
-                <h5 class="h5 skill-title">SLURM</h5>
-              </div>
-            </li>
-            <li class="skill-item">
-              <div class="skill-title-wrapper">
-                <h5 class="h5 skill-title">Docker</h5>
-              </div>
-            </li>
-            <li class="skill-item">
-              <div class="skill-title-wrapper">
-                <h5 class="h5 skill-title">Conda</h5>
-              </div>
-            </li>
-            <li class="skill-item">
-              <div class="skill-title-wrapper">
-                <h5 class="h5 skill-title">TensorRT</h5>
-              </div>
-            </li>
-            <li class="skill-item">
-              <div class="skill-title-wrapper">
-                <h5 class="h5 skill-title">Ubuntu</h5>
-              </div>
-            </li>
-            <li class="skill-item">
-              <div class="skill-title-wrapper">
-                <h5 class="h5 skill-title">VS Code</h5>
-              </div>
-            </li>
-            <li class="skill-item">
-              <div class="skill-title-wrapper">
-                <h5 class="h5 skill-title">PyCharm</h5>
-              </div>
-            </li>
-          </ul>
-        </section>
-
-        <!--
-          - Additional Information
-        -->
-        <section class="additional-info">
-          <div class="info-grid">
-            <div class="info-section">
-              <h3 class="h3 section-title">Attended Conferences</h3>
-              <ul class="conference-list">
-                <li class="conference-item">
-                  <span class="conference-year">2024</span>
-                  <span class="conference-name">ECCV</span>
-                </li>
-                <li class="conference-item">
-                  <span class="conference-year">2024</span>
-                  <span class="conference-name">CVPR</span>
-                </li>
-                <li class="conference-item">
-                  <span class="conference-year">2023</span>
-                  <span class="conference-name">ICRA</span>
-                </li>
-                <li class="conference-item">
-                  <span class="conference-year">2022</span>
-                  <span class="conference-name">Humanoids</span>
-                </li>
-                <li class="conference-item">
-                  <span class="conference-year">2021</span>
-                  <span class="conference-name">ESANN</span>
-                </li>
-              </ul>
-            </div>
-
-            <div class="info-section">
-              <h3 class="h3 section-title">Languages</h3>
-              <ul class="language-list">
-                <li class="language-item">
-                  <div class="language-info">
-                    <span class="language-name">Italian</span>
-                    <span class="language-level">C2</span>
-                  </div>
-                  <span class="language-note">Mother tongue</span>
-                </li>
-                <li class="language-item">
-                  <div class="language-info">
-                    <span class="language-name">English</span>
-                    <span class="language-level">C2</span>
-                  </div>
-                  <div class="language-proficiency">
-                    <span class="proficiency-dot active"></span>
-                    <span class="proficiency-dot active"></span>
-                    <span class="proficiency-dot active"></span>
-                    <span class="proficiency-dot active"></span>
-                    <span class="proficiency-dot"></span>
-                  </div>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </section>
-
-      </article>
-
-
-
-
-
-      <!--
-        - #RESUME
-      -->
-
-      <article class="resume" data-page="resume">
-
-        <header>
-          <h2 class="h2 article-title">Resume</h2>
-        </header>
-
-        <section class="timeline">
-
-          <div class="title-wrapper">
-            <div class="icon-box">
-              <ion-icon name="book-outline"></ion-icon>
-            </div>
-
-            <h3 class="h3">Education</h3>
-          </div>
-
-          <ol class="timeline-list">
-
-            <li class="timeline-item">
-
-              <h4 class="h4 timeline-item-title">Master Degree in Artificial Intelligence</h4>
-
-              <span>2018 — 2021</span>
-
-              <p class="timeline-text">
-                Graduated on time with top marks from University of Pisa, completing a thesis on music generation that leads to a publication.
-              </p>
-
-            </li>
-
-            <li class="timeline-item">
-
-              <h4 class="h4 timeline-item-title">Bachelor Degree in Computer Science</h4>
-
-              <span>2015 — 2018</span>
-
-              <p class="timeline-text">
-                Graduated on time with top marks and honors from University of Genova.
-              </p>
-
-            </li>
-
-          </ol>
-
-        </section>
-
-        <section class="timeline">
-
-          <div class="title-wrapper">
-            <div class="icon-box">
-              <ion-icon name="book-outline"></ion-icon>
-            </div>
-
-            <h3 class="h3">Experience</h3>
-          </div>
-
-          <ol class="timeline-list">
-
-            <li class="timeline-item">
-
-              <h4 class="h4 timeline-item-title">Ph.D. Student</h4>
-
-              <span>2022 — Present</span>
-
-              <p class="timeline-text">
-                My research focuses on Human-Robot Interaction tasks, including Action Recognition with an emphasis on Few-Shot Learning and Open-Set Detection, Focus Detection, and Human-Pose Estimation. I have applied the outcomes of my research to the iCub and ergoCub robot platforms in various demonstrations.
-              </p>
-
-            </li>
-
-          </ol>
-
-        </section>
-
-      </article>
-
-
-
-
-
-      <!--
-        - #PUBLICATIONS
-      -->
-
-      <article class="publications" data-page="publications">
-
-        <header>
-          <h2 class="h2 article-title">Publications</h2>
-        </header>
-
-        <section class="publications-list">
-
-          <ul class="publications-timeline">
-
-            <li class="publication-item" data-publication-item>
-              <div class="publication-year">2024</div>
-              <div class="publication-image">
-                <img src="./assets/images/roman.jpg" alt="ROMAN 2024 Conference" width="80" class="publication-img-clickable" data-popup-img="./assets/images/roman.jpg">
-              </div>
-              <div class="publication-content">
-                <p class="publication-text">
-                  <em>The impact of Compositionality in Zero-shot Multi-label action recognition for Object-based tasks.</em> Calabrese Carmela, Berti Stefano et al. 2024 33rd IEEE International Conference on Robot and Human Interactive Communication (ROMAN). IEEE, 2024.
-                </p>
-                <div class="publication-abstract" style="display: none;">
-                  <h5>Abstract</h5>
-                  <p>Addressing multi-label action recognition in videos represents a significant challenge for robotic applications in dynamic environments, especially when the robot is required to cooperate with humans in tasks that involve objects. Existing methods still struggle to recognize unseen actions or require extensive training data. To overcome these problems, we propose Dual-VCLIP, a unified approach for zero-shot multi-label action recognition. Dual-VCLIP enhances VCLIP, a zero-shot action recognition method, with the DualCoOp method for multi-label image classification. The strength of our method is that at training time it only learns two prompts, and it is therefore much simpler than other methods. We validate our method on the Charades dataset that includes a majority of object-based actions, demonstrating that - despite its simplicity - our method performs favorably with respect to existing methods on the complete dataset, and promising performance when tested on unseen actions. Our contribution emphasizes the impact of verb-object class-splits during robots' training for new cooperative tasks, highlighting the influence on the performance and giving insights into mitigating biases. Dataset splits and code are publicly available on the project's repository.</p>
-                  <p><strong>Conference:</strong> IEEE International Conference on Robot and Human Interactive Communication (ROMAN)</p>
-                  <p><strong>Keywords:</strong> Action Recognition, Zero-shot Learning, Multi-label Classification, Human-Robot Interaction</p>
-                  
-                  <div class="publication-links">
-                    <a href="https://ieeexplore.ieee.org/abstract/document/10731472/?casa_token=WVCLeYpG4vsAAAAA:wTZeVaNftzYDWAnkcyeMZxSRiHcnmFbGOWwAjeygyuP2lSqYGEdpySvCpmIIcMlarmyd_JnVpdKmnQ" target="_blank" class="arxiv-btn">
-                      <ion-icon name="document-text-outline"></ion-icon>
-                      IEEE Paper
-                    </a>
-                    <a href="https://github.com/hsp-iit/DualVCLIP" target="_blank" class="arxiv-btn">
-                      <ion-icon name="logo-github"></ion-icon>
-                      Code
-                    </a>
-                  </div>
-                </div>
-              </div>
-              <div class="publication-expand-btn">
-                <ion-icon name="chevron-down-outline"></ion-icon>
-              </div>
-            </li>
-
-            <li class="publication-item" data-publication-item>
-              <div class="publication-year">2023</div>
-              <div class="publication-image">
-                <img src="./assets/images/concon-chi.png" alt="CVPR 2023 Conference" width="80" class="publication-img-clickable" data-popup-img="./assets/images/concon-chi.png">
-              </div>
-              <div class="publication-content">
-                <p class="publication-text">
-                  <em>ConCon-Chi: Concept-Context Chimera Benchmark for Personalized Vision-Language Tasks</em>, Rosasco Andrea, Berti Stefano, Pasquale Giulia et al. 2023 IEEE-RAS 22nd International Conference on Computer Vision and Pattern Recognition (CVPR). IEEE 2023
-                </p>
-                <div class="publication-abstract" style="display: none;">
-                  <h5>Abstract</h5>
-                  <p>While recent Vision-Language (VL) models excel at open-vocabulary tasks it is unclear how to use them with specific or uncommon concepts. Personalized Text-to-Image Retrieval (TIR) or Generation (TIG) are recently introduced tasks that represent this challenge where the VL model has to learn a concept from few images and respectively discriminate or generate images of the target concept in arbitrary contexts. We identify the ability to learn new meanings and their compositionality with known ones as two key properties of a personalized system. We show that the available benchmarks offer a limited validation of personalized textual concept learning from images with respect to the above properties and introduce ConCon-Chi as a benchmark for both personalized TIR and TIG designed to fill this gap. We modelled the new-meaning concepts by crafting chimeric objects and formulating a large varied set of contexts where we photographed each object. To promote the compositionality assessment of the learned concepts with known contexts we combined different contexts with the same concept and vice-versa. We carry out a thorough evaluation of state-of-the-art methods on the resulting dataset. Our study suggests that future work on personalized TIR and TIG methods should focus on the above key properties and we propose principles and a dataset for their performance assessment. Dataset: https://doi.org/10.48557/QJ1166 and code: https://github.com/hsp-iit/concon-chi_benchmark.</p>
-                  <p><strong>Conference:</strong> IEEE Conference on Computer Vision and Pattern Recognition (CVPR)</p>
-                  <p><strong>Keywords:</strong> Vision-Language Models, Personalization, Benchmark, Concept Understanding</p>
-                  
-                  <div class="publication-links">
-                    <a href="https://openaccess.thecvf.com/content/CVPR2024/html/Rosasco_ConCon-Chi_Concept-Context_Chimera_Benchmark_for_Personalized_Vision-Language_Tasks_CVPR_2024_paper.html" target="_blank" class="arxiv-btn">
-                      <ion-icon name="document-text-outline"></ion-icon>
-                      CVPR Paper
-                    </a>
-                    <a href="https://github.com/hsp-iit/concon-chi_benchmark" target="_blank" class="arxiv-btn">
-                      <ion-icon name="logo-github"></ion-icon>
-                      Code
-                    </a>
-                  </div>
-                </div>
-              </div>
-              <div class="publication-expand-btn">
-                <ion-icon name="chevron-down-outline"></ion-icon>
-              </div>
-            </li>
-
-            <li class="publication-item" data-publication-item>
-              <div class="publication-year">2022</div>
-              <div class="publication-image">
-                <img src="./assets/images/ososskar.png" alt="Humanoids 2022 Conference" width="80" class="publication-img-clickable" data-popup-img="./assets/images/ososskar.png">
-              </div>
-              <div class="publication-content">
-                <p class="publication-text">
-                  <em>One-shot open-set skeleton-based action recognition</em>, Berti Stefano, et al. 2022 IEEE-RAS 21st International Conference on Humanoid Robots (Humanoids). IEEE, 2022.
-                </p>
-                <div class="publication-abstract" style="display: none;">
-                  <h5>Abstract</h5>
-                  <p>Action recognition is a fundamental capability for humanoid robots to interact and cooperate with humans. This application requires the action recognition system to be designed so that new actions can be easily added, while "unknown" actions are identified and ignored. In recent years, deep-learning approaches represented the principal solution to the Action Recognition problem. However, most models often require a large dataset of manually-labeled samples. In this work we target One-Shot deep-learning models, because they can deal with just a single instance for class. Unfortunately, One-Shot models assume that, at inference time, the action to recognize falls into the support set and they fail when the action lies outside the support set. Few-Shot Open-Set Recognition (FSOSR) solutions attempt to address that flaw, but current solutions consider only static images and not sequences of images. Static images remain insufficient to discriminate actions such as sitting-down and standing-up. In this paper we propose a novel model that addresses the FSOSR problem with a One-Shot model that is augmented with a discriminator that rejects "unknown" actions. This model is useful for applications in humanoid robotics, because it allows to easily add new classes and determine whether an input sequence is among the ones that are known to the system. We show how to train the whole model in an end-to-end fashion and we perform quantitative and qualitative analyses. Finally, we provide real-world examples.</p>
-                  <p><strong>Conference:</strong> IEEE-RAS International Conference on Humanoid Robots (Humanoids)</p>
-                  <p><strong>Keywords:</strong> One-shot Learning, Open-set Recognition, Skeleton-based Action Recognition, Few-shot Learning</p>
-                  
-                  <div class="publication-links">
-                    <a href="https://ieeexplore.ieee.org/abstract/document/10000115?casa_token=0-qpiST04ccAAAAA:2cJu3ducfdQXvqI3GW9UQ_g64lli_iXsvDtF8KXQfaHh5zxBEwT5Wdqo3r8q2UBxs0n-KhR_mQNccg" target="_blank" class="arxiv-btn">
-                      <ion-icon name="document-text-outline"></ion-icon>
-                      IEEE Paper
-                    </a>
-                    <a href="https://github.com/steb6/ISBFSAR" target="_blank" class="arxiv-btn">
-                      <ion-icon name="logo-github"></ion-icon>
-                      Code
-                    </a>
-                  </div>
-                </div>
-              </div>
-              <div class="publication-expand-btn">
-                <ion-icon name="chevron-down-outline"></ion-icon>
-              </div>
-            </li>
-
-            <li class="publication-item" data-publication-item>
-              <div class="publication-year">2022</div>
-              <div class="publication-image">
-                <img src="./assets/images/shape-completion.jpg" alt="Shape Completion Research" width="80" class="publication-img-clickable" data-popup-img="./assets/images/shape-completion.jpg">
-              </div>
-              <div class="publication-content">
-                <p class="publication-text">
-                  <em>Towards Confidence-guided Shape Completion for Robotic Applications</em> Rosasco Andrea, et al. 2022 IEEE-RAS 21st International Conference on Humanoid Robots (Humanoids). IEEE, 2022.
-                </p>
-                <div class="publication-abstract" style="display: none;">
-                  <h5>Abstract</h5>
-                  <p>Many robotic tasks involving some form of 3D visual perception greatly benefit from a complete knowledge of the working environment. However, robots often have to tackle unstructured environments and their onboard visual sensors can only provide incomplete information due to limited workspaces, clutter or object self-occlusion. In recent years, deep learning architectures for shape completion have begun taking traction as effective means of inferring a complete 3D object representation from partial visual data. Nevertheless, most of the existing state-of-the-art approaches provide a fixed output resolution in the form of voxel grids, strictly related to the size of the neural network output stage. While this is enough for some tasks, e.g. obstacle avoidance in navigation, grasping and manipulation require finer resolutions and simply scaling up the neural network outputs is computationally expensive. In this paper, we address this limitation by proposing an object shape completion method based on an implicit 3D representation providing a confidence value for each reconstructed point. As a second contribution, we propose a gradient-based method for efficiently sampling such implicit function at an arbitrary resolution, tunable at inference time. We experimentally validate our approach by comparing reconstructed shape with ground truth, and by deploying our shape completion algorithm in a robotic grasping pipeline. In both cases, we compare results with a state-of-the-art shape completion approach. The code is available at https://github.com/andrearosasco/hyperpcr.</p>
-                  <p><strong>Conference:</strong> IEEE-RAS International Conference on Humanoid Robots (Humanoids)</p>
-                  <p><strong>Keywords:</strong> Shape Completion, 3D Reconstruction, Confidence Estimation, Robotic Manipulation</p>
-                  
-                  <div class="publication-links">
-                    <a href="https://ieeexplore.ieee.org/abstract/document/10000218?casa_token=XnfzY8uZA2MAAAAA:DhAU0JHRYy9yvSnbaN7MLwg-5ryeX8117hRN4N0PUylJM9PYnjGfq1ZGf2bjfbbM3fyWpji461xwjA" target="_blank" class="arxiv-btn">
-                      <ion-icon name="document-text-outline"></ion-icon>
-                      IEEE Paper
-                    </a>
-                    <a href="https://github.com/andrearosasco/hyperpcr" target="_blank" class="arxiv-btn">
-                      <ion-icon name="logo-github"></ion-icon>
-                      Code
-                    </a>
-                  </div>
-                </div>
-              </div>
-              <div class="publication-expand-btn">
-                <ion-icon name="chevron-down-outline"></ion-icon>
-              </div>
-            </li>
-
-            <li class="publication-item" data-publication-item>
-              <div class="publication-year">2021</div>
-              <div class="publication-image">
-                <img src="./assets/images/calliope.png" alt="Calliope - Music Generation Research" width="80" class="publication-img-clickable" data-popup-img="./assets/images/calliope.png">
-              </div>
-              <div class="publication-content">
-                <p class="publication-text">
-                  <em>Calliope--A Polyphonic Music Transformer</em>, Valenti Andrea, Stefano Berti, and Davide Bacciu. 2021 IEEE-RAS 20th International Conference on European Summit About Neural Networks (ESANN). IEEE, 2021.
-                </p>
-                <div class="publication-abstract" style="display: none;">
-                  <h5>Abstract</h5>
-                  <p>The polyphonic nature of music makes the application of deep learning to music modelling a challenging task. On the other hand, the Transformer architecture seems to be a good fit for this kind of data. In this work, we present Calliope, a novel autoencoder model based on Transformers for the efficient modelling of multi-track sequences of polyphonic music. The experiments show that our model is able to improve the state of the art on musical sequence reconstruction and generation, with remarkably good results especially on long sequences.</p>
-                  <p><strong>Conference:</strong> European Summit About Neural Networks (ESANN)</p>
-                  <p><strong>Keywords:</strong> Music Generation, Transformer Architecture, Polyphonic Music, Deep Learning</p>
-                  
-                  <div class="publication-links">
-                    <a href="https://arxiv.org/abs/2107.05546" target="_blank" class="arxiv-btn">
-                      <ion-icon name="document-text-outline"></ion-icon>
-                      ArXiv
-                    </a>
-                    <a href="https://github.com/steb6/Calliope" target="_blank" class="arxiv-btn">
-                      <ion-icon name="logo-github"></ion-icon>
-                      Code
-                    </a>
-                  </div>
-                  
-                  <!-- MIDI Player Section -->
-                  <div class="midi-embed">
-                    <button type="button" class="midi-embed-collapsible">� Reconstruction Examples</button>
-                    <div class="midi-embed-content">
-                      <div class="midi-embed-row">
-                        <div class="midi-embed-item">
-                          <div class="midi-embed-label">Original</div>
-                          <div class="midi-visualizer-wrapper">
-                            <midi-visualizer src="./assets/audio/REC_original.mid" type="piano-roll" visualizer-options='{"noteHeight": 4}'></midi-visualizer>
-                          </div>
-                          <midi-player src="./assets/audio/REC_original.mid" sound-font controls></midi-player>
-                        </div>
-                        <div class="midi-embed-item">
-                          <div class="midi-embed-label">Reconstructed</div>
-                          <div class="midi-visualizer-wrapper">
-                            <midi-visualizer src="./assets/audio/REC_reconstructed.mid" type="piano-roll" visualizer-options='{"noteHeight": 4}'></midi-visualizer>
-                          </div>
-                          <midi-player src="./assets/audio/REC_reconstructed.mid" sound-font controls></midi-player>
-                        </div>
-                      </div>
-                      <div class="midi-embed-row">
-                        <div class="midi-embed-item">
-                          <div class="midi-embed-label">Original 1</div>
-                          <div class="midi-visualizer-wrapper">
-                            <midi-visualizer src="./assets/audio/REC_original_1.mid" type="piano-roll" visualizer-options='{"noteHeight": 4}'></midi-visualizer>
-                          </div>
-                          <midi-player src="./assets/audio/REC_original_1.mid" sound-font controls></midi-player>
-                        </div>
-                        <div class="midi-embed-item">
-                          <div class="midi-embed-label">Reconstructed 1</div>
-                          <div class="midi-visualizer-wrapper">
-                            <midi-visualizer src="./assets/audio/REC_reconstructed_1.mid" type="piano-roll" visualizer-options='{"noteHeight": 4}'></midi-visualizer>
-                          </div>
-                          <midi-player src="./assets/audio/REC_reconstructed_1.mid" sound-font controls></midi-player>
-                        </div>
-                      </div>
-                      <div class="midi-embed-row">
-                        <div class="midi-embed-item">
-                          <div class="midi-embed-label">Original 2</div>
-                          <div class="midi-visualizer-wrapper">
-                            <midi-visualizer src="./assets/audio/REC_original_2.mid" type="piano-roll" visualizer-options='{"noteHeight": 4}'></midi-visualizer>
-                          </div>
-                          <midi-player src="./assets/audio/REC_original_2.mid" sound-font controls></midi-player>
-                        </div>
-                        <div class="midi-embed-item">
-                          <div class="midi-embed-label">Reconstructed 2</div>
-                          <div class="midi-visualizer-wrapper">
-                            <midi-visualizer src="./assets/audio/REC_reconstructed_2.mid" type="piano-roll" visualizer-options='{"noteHeight": 4}'></midi-visualizer>
-                          </div>
-                          <midi-player src="./assets/audio/REC_reconstructed_2.mid" sound-font controls></midi-player>
-                        </div>
-                      </div>
-                      <div class="midi-embed-row">
-                        <div class="midi-embed-item">
-                          <div class="midi-embed-label">Original 3</div>
-                          <div class="midi-visualizer-wrapper">
-                            <midi-visualizer src="./assets/audio/REC_original_3.mid" type="piano-roll" visualizer-options='{"noteHeight": 4}'></midi-visualizer>
-                          </div>
-                          <midi-player src="./assets/audio/REC_original_3.mid" sound-font controls></midi-player>
-                        </div>
-                        <div class="midi-embed-item">
-                          <div class="midi-embed-label">Reconstructed 3</div>
-                          <div class="midi-visualizer-wrapper">
-                            <midi-visualizer src="./assets/audio/REC_reconstructed_3.mid" type="piano-roll" visualizer-options='{"noteHeight": 4}'></midi-visualizer>
-                          </div>
-                          <midi-player src="./assets/audio/REC_reconstructed_3.mid" sound-font controls></midi-player>
-                        </div>
-                      </div>
-                    </div>
-                    
-                    <button type="button" class="midi-embed-collapsible">� Generated 2-Bar Songs</button>
-                    <div class="midi-embed-content">
-                      <div class="midi-embed-row">
-                        <div class="midi-embed-item">
-                          <div class="midi-embed-label">Generated Sample 1</div>
-                          <div class="midi-visualizer-wrapper">
-                            <midi-visualizer src="./assets/audio/2bar_1.mid" type="piano-roll" visualizer-options='{"noteHeight": 4}'></midi-visualizer>
-                          </div>
-                          <midi-player src="./assets/audio/2bar_1.mid" sound-font controls></midi-player>
-                        </div>
-                        <div class="midi-embed-item">
-                          <div class="midi-embed-label">Generated Sample 2</div>
-                          <div class="midi-visualizer-wrapper">
-                            <midi-visualizer src="./assets/audio/2bar_2.mid" type="piano-roll" visualizer-options='{"noteHeight": 4}'></midi-visualizer>
-                          </div>
-                          <midi-player src="./assets/audio/2bar_2.mid" sound-font controls></midi-player>
-                        </div>
-                      </div>
-                      <div class="midi-embed-row">
-                        <div class="midi-embed-item">
-                          <div class="midi-embed-label">Generated Sample 3</div>
-                          <div class="midi-visualizer-wrapper">
-                            <midi-visualizer src="./assets/audio/2bar_3.mid" type="piano-roll" visualizer-options='{"noteHeight": 4}'></midi-visualizer>
-                          </div>
-                          <midi-player src="./assets/audio/2bar_3.mid" sound-font controls></midi-player>
-                        </div>
-                        <div class="midi-embed-item">
-                          <div class="midi-embed-label">Generated Sample 4</div>
-                          <div class="midi-visualizer-wrapper">
-                            <midi-visualizer src="./assets/audio/2bar_4.mid" type="piano-roll" visualizer-options='{"noteHeight": 4}'></midi-visualizer>
-                          </div>
-                          <midi-player src="./assets/audio/2bar_4.mid" sound-font controls></midi-player>
-                        </div>
-                      </div>
-                    </div>
-
-                    <button type="button" class="midi-embed-collapsible">🎵 Generated Songs Explorer (100 samples)</button>
-                    <div class="midi-embed-content">
-                      <div class="gen-explorer-controls">
-                        <button type="button" id="prevGenBtn">◀ Previous</button>
-                        <span id="genIndexDisplay">Sample 0 / 99</span>
-                        <button type="button" id="nextGenBtn">Next ▶</button>
-                        <input type="range" id="genSlider" min="0" max="99" value="0" step="1">
-                      </div>
-                      <div class="midi-embed-row">
-                        <div class="midi-embed-item">
-                          <div class="midi-embed-label" id="genSampleLabel">Generated Sample 0</div>
-                          <div class="midi-visualizer-wrapper">
-                            <midi-visualizer id="genVisualizer" src="./assets/audio/gen2/GEN_generated_0.mid" type="piano-roll" visualizer-options='{"noteHeight": 4}'></midi-visualizer>
-                          </div>
-                          <midi-player id="genPlayer" src="./assets/audio/gen2/GEN_generated_0.mid" sound-font controls></midi-player>
-                        </div>
-                      </div>
-                    </div>
-
-                    <button type="button" class="midi-embed-collapsible">🔄 Latent Space Interpolation</button>
-                    <div class="midi-embed-content">
-                      <div class="midi-embed-row">
-                        <div class="midi-embed-item">
-                          <div class="midi-embed-label">Interpolation 1</div>
-                          <div class="midi-visualizer-wrapper">
-                            <midi-visualizer src="./assets/audio/2bar_int_1.mid" type="piano-roll" visualizer-options='{"noteHeight": 4}'></midi-visualizer>
-                          </div>
-                          <midi-player src="./assets/audio/2bar_int_1.mid" sound-font controls></midi-player>
-                        </div>
-                      </div>
-                      <div class="midi-embed-row">
-                        <div class="midi-embed-item">
-                          <div class="midi-embed-label">Interpolation 2</div>
-                          <div class="midi-visualizer-wrapper">
-                            <midi-visualizer src="./assets/audio/2bar_int_2.mid" type="piano-roll" visualizer-options='{"noteHeight": 4}'></midi-visualizer>
-                          </div>
-                          <midi-player src="./assets/audio/2bar_int_2.mid" sound-font controls></midi-player>
-                        </div>
-                      </div>
-                      <div class="midi-embed-row">
-                        <div class="midi-embed-item">
-                          <div class="midi-embed-label">Interpolation 3</div>
-                          <div class="midi-visualizer-wrapper">
-                            <midi-visualizer src="./assets/audio/2bar_int_3.mid" type="piano-roll" visualizer-options='{"noteHeight": 4}'></midi-visualizer>
-                          </div>
-                          <midi-player src="./assets/audio/2bar_int_3.mid" sound-font controls></midi-player>
-                        </div>
-                      </div>
-                      <div class="midi-embed-row">
-                        <div class="midi-embed-item">
-                          <div class="midi-embed-label">Interpolation 4</div>
-                          <div class="midi-visualizer-wrapper">
-                            <midi-visualizer src="./assets/audio/2bar_int_4.mid" type="piano-roll" visualizer-options='{"noteHeight": 4}'></midi-visualizer>
-                          </div>
-                          <midi-player src="./assets/audio/2bar_int_4.mid" sound-font controls></midi-player>
-                        </div>
-                      </div>
-                    </div>
-
-                    <button type="button" class="midi-embed-collapsible">🎹 16-Bar Audio Comparison</button>
-                    <div class="midi-embed-content">
-                      <div class="midi-embed-row">
-                        <div class="midi-embed-item">
-                          <div class="midi-embed-label">16-Bar Original (Audio)</div>
-                          <audio controls style="width: 100%; margin: 10px 0;">
-                            <source src="./assets/audio/16-bar-original.wav" type="audio/wav">
-                            Your browser does not support the audio element.
-                          </audio>
-                        </div>
-                        <div class="midi-embed-item">
-                          <div class="midi-embed-label">16-Bar Reconstructed (Audio)</div>
-                          <audio controls style="width: 100%; margin: 10px 0;">
-                            <source src="./assets/audio/16-bar-reconstructed.wav" type="audio/wav">
-                            Your browser does not support the audio element.
-                          </audio>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="publication-expand-btn">
-                <ion-icon name="chevron-down-outline"></ion-icon>
-              </div>
-            </li>
-
-          </ul>
-
-        </section>
-
-      </article>
-
-
-
-
-
-      <!--
-        - #CONTACT
-      -->
-
-      <article class="contact" data-page="contact">
-
-        <header>
-          <h2 class="h2 article-title">Contact</h2>
-        </header>
-
-        <section class="mapbox" data-mapbox>
-          <figure>
-            <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d92282.1392597734!2d8.866909726562498!3d44.41149!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x12d34152dcd49aad%3A0x236a84f11881620a!2sGenova%2C%20Italy!5e0!3m2!1sen!2sit!4v1642608789441!5m2!1sen!2sit"
-              width="400" height="300" loading="lazy"></iframe>
-          </figure>
-        </section>
-
-        <section class="contact-form">
-
-          <h3 class="h3 form-title">Contact Form</h3>
-
-          <form action="#" class="form" data-form>
-
-            <div class="input-wrapper">
-              <input type="text" name="fullname" class="form-input" placeholder="Full name" required data-form-input>
-
-              <input type="email" name="email" class="form-input" placeholder="Email address" required data-form-input>
-            </div>
-
-            <textarea name="message" class="form-input" placeholder="Your Message" required data-form-input></textarea>
-
-            <button class="form-btn" type="submit" disabled data-form-btn>
-              <ion-icon name="paper-plane"></ion-icon>
-              <span>Send Message</span>
-            </button>
-
-          </form>
-
-        </section>
-
-      </article>
-
+      <div class="nav__actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode">
+          <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+          <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 14.6A8.4 8.4 0 0 1 9.4 3.8a8.4 8.4 0 1 0 10.8 10.8Z"/></svg>
+        </button>
+        <a class="btn btn--sm btn--primary nav__cta" href="#contact">Get in touch</a>
+        <button class="icon-btn nav__burger" id="nav-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
     </div>
+    <nav class="mobile-menu" id="mobile-menu" aria-label="Sections" hidden>
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#research">Research</a>
+      <a href="#publications">Publications</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
 
-  </main>
+  <main id="main">
 
-  <!--
-    - image popup modal
-  -->
-  <div class="image-modal-container" data-image-modal-container>
-
-    <div class="overlay" data-image-overlay></div>
-
-    <section class="image-modal">
-
-      <button class="modal-close-btn" data-image-modal-close-btn>
-        <ion-icon name="close-outline"></ion-icon>
-      </button>
-
-      <div class="image-modal-content">
-        <img src="" alt="" data-popup-modal-img>
+    <!-- ============ HERO ============ -->
+    <section class="hero wrap">
+      <div class="hero__text">
+        <p class="pill"><span class="pill__dot" aria-hidden="true"></span>Open to new opportunities · Genoa, Italy</p>
+        <h1 class="hero__title">I build perception and learning systems that run on <em>real robots</em>.</h1>
+        <p class="hero__lede">
+          I'm <strong>Stefano Berti</strong>, PhD — a robot learning and computer vision researcher at the
+          <a href="https://www.iit.it/" target="_blank" rel="noopener">Italian Institute of Technology</a>.
+          I work on how humanoid robots perceive people and learn new skills from little data:
+          3D human pose, few-shot and open-set action recognition, vision-language models, and
+          vision-language-action policies with touch.
+        </p>
+        <div class="hero__cta">
+          <a class="btn btn--primary" href="mailto:berti.ste@hotmail.it">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg>
+            berti.ste@hotmail.it
+          </a>
+          <a class="btn" href="#publications">See publications</a>
+        </div>
+        <ul class="socials" aria-label="Profiles">
+          <li><a href="https://scholar.google.com/citations?user=wJ_9K6UAAAAJ" target="_blank" rel="noopener">Google Scholar</a></li>
+          <li><a href="https://github.com/steb6" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/stefano-berti-720217128/" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://orcid.org/0009-0002-0906-2251" target="_blank" rel="noopener">ORCID</a></li>
+          <li><a href="https://openreview.net/profile?id=~Stefano_Berti1" target="_blank" rel="noopener">OpenReview</a></li>
+        </ul>
       </div>
 
+      <figure class="hero__photo">
+        <div class="det">
+          <img src="./assets/images/my-avatar.jpg" width="1024" height="1024" alt="Stefano Berti in the lab, in front of the ergoCub humanoid robot">
+          <!-- detection overlay: a nod to the perception work -->
+          <svg class="det__svg" viewBox="0 0 1000 1000" aria-hidden="true">
+            <g class="det__box det__box--robot">
+              <rect x="372" y="22" width="232" height="222" rx="6"/>
+            </g>
+            <g class="det__box det__box--person">
+              <rect x="120" y="240" width="770" height="752" rx="6"/>
+            </g>
+            <g class="det__pose">
+              <path d="M425 460 L489 540 L554 460 M489 540 L490 598 L490 672 M218 800 L490 672 L776 808"/>
+              <circle cx="425" cy="460" r="7"/><circle cx="554" cy="460" r="7"/>
+              <circle cx="489" cy="540" r="7"/><circle cx="490" cy="598" r="6"/>
+              <circle cx="490" cy="672" r="7"/><circle cx="218" cy="800" r="8"/><circle cx="776" cy="808" r="8"/>
+            </g>
+          </svg>
+          <span class="det__label det__label--robot">ergoCub · 0.97</span>
+          <span class="det__label det__label--person">person · 0.99</span>
+        </div>
+        <figcaption>With ergoCub at IIT's Humanoid Sensing and Perception lab.</figcaption>
+      </figure>
     </section>
 
-  </div>
+    <!-- ============ FACTS ============ -->
+    <section class="facts wrap" aria-label="At a glance">
+      <div class="fact"><span class="fact__num">7</span><span class="fact__label">peer-reviewed papers<br>CVPR · Humanoids · RO-MAN · ESANN</span></div>
+      <div class="fact"><span class="fact__num">4</span><span class="fact__label">robot platforms<br>iCub · ergoCub · R1 · Franka Panda</span></div>
+      <div class="fact"><span class="fact__num">8+</span><span class="fact__label">years of ML<br>from transformers to VLA policies</span></div>
+      <div class="fact"><span class="fact__num">PhD</span><span class="fact__label">in robotics, 2026<br>IIT · University of Genoa</span></div>
+    </section>
 
+    <!-- ============ ABOUT ============ -->
+    <section class="section wrap" id="about">
+      <header class="section__head">
+        <p class="eyebrow">01 — About</p>
+        <h2>From research ideas to systems that run on the robot</h2>
+      </header>
+      <div class="about">
+        <div class="about__text">
+          <p>
+            My PhD, at IIT and the University of Genoa, asked how a robot can adapt its understanding of people to a new
+            environment with minimal supervision — from a <strong>single demonstration</strong> of a new action, while
+            still recognising when it is looking at something it has never seen. I took the methods from paper to
+            demonstrations on the <strong>iCub</strong> and <strong>ergoCub</strong> humanoids, which meant making them
+            fast: real-time 3D human pose with TensorRT, Docker-packaged pipelines, on-board inference.
+          </p>
+          <p>
+            Today I work on <strong>robot learning</strong>: fine-tuning vision-language-action models on teleoperated
+            demonstrations, adding tactile and proprioceptive signals, and evaluating the result with people in the loop.
+            The part of the work I care most about is taking a model from the benchmark to a robot that works with a real person.
+          </p>
+        </div>
+        <ul class="cards cards--3">
+          <li class="card">
+            <span class="card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><path d="M12 7v6m0 0-4 7m4-7 4 7M6 10h12"/></svg>
+            </span>
+            <h3>Perception of people</h3>
+            <p>3D human pose, skeleton- and RGB-based action recognition, gaze and focus detection — accelerated to run live on a robot.</p>
+          </li>
+          <li class="card">
+            <span class="card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M17.5 14v7M14 17.5h7"/></svg>
+            </span>
+            <h3>Learning from little data</h3>
+            <p>Few-shot, open-set and zero-shot recognition; personalising vision-language models to concepts they have never seen.</p>
+          </li>
+          <li class="card">
+            <span class="card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 20h16M7 20V9l5-5 5 5v11"/><path d="M10 14h4v6h-4z"/></svg>
+            </span>
+            <h3>Robot learning</h3>
+            <p>Imitation learning and VLA fine-tuning from teleoperation, tactile encoding, compliant control, human-subject evaluation.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
 
+    <!-- ============ EXPERIENCE ============ -->
+    <section class="section wrap" id="experience">
+      <header class="section__head">
+        <p class="eyebrow">02 — Experience &amp; education</p>
+        <h2>Where I've been</h2>
+      </header>
+      <ol class="timeline">
+        <li class="tl">
+          <div class="tl__when">2026 — now</div>
+          <div class="tl__body">
+            <h3>Postdoctoral Researcher</h3>
+            <p class="tl__org">Italian Institute of Technology · Humanoid Sensing and Perception</p>
+            <p>Robot learning on humanoid and mobile manipulators (R1, ergoCub, Franka Panda): imitation learning from teleoperated demonstrations, vision-language-action models, tactile sensing for physical human-robot interaction.</p>
+          </div>
+        </li>
+        <li class="tl">
+          <div class="tl__when">2022 — 2026</div>
+          <div class="tl__body">
+            <h3>PhD in Robotics</h3>
+            <p class="tl__org">Italian Institute of Technology · University of Genoa</p>
+            <p>Thesis: <em>From Perception to Action: Data-Efficient and Open-Set Learning for Adaptive Human-Robot Interaction</em>. Few-shot and open-set action recognition, focus detection, 3D human pose estimation, vision-language personalisation — demonstrated on the iCub and ergoCub robots.</p>
+          </div>
+        </li>
+        <li class="tl">
+          <div class="tl__when">2018 — 2021</div>
+          <div class="tl__body">
+            <h3>MSc in Artificial Intelligence</h3>
+            <p class="tl__org">University of Pisa</p>
+            <p>Graduated on time with top marks. Thesis on polyphonic music generation with Transformers, published at ESANN 2021.</p>
+          </div>
+        </li>
+        <li class="tl">
+          <div class="tl__when">2015 — 2018</div>
+          <div class="tl__body">
+            <h3>BSc in Computer Science</h3>
+            <p class="tl__org">University of Genoa</p>
+            <p>Graduated on time with top marks and honours.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
 
+    <!-- ============ RESEARCH HIGHLIGHTS ============ -->
+    <section class="section wrap" id="research">
+      <header class="section__head">
+        <p class="eyebrow">03 — Selected research</p>
+        <h2>Selected projects</h2>
+      </header>
 
+      <div class="features">
+        <article class="feature">
+          <a class="feature__media" href="https://hsp-iit.github.io/temporal-tactile-bimanual-handover/" target="_blank" rel="noopener">
+            <img src="https://hsp-iit.github.io/temporal-tactile-bimanual-handover/assets/images/teaser.jpg" alt="The ergoCub humanoid handing a box to a person" loading="lazy">
+          </a>
+          <div class="feature__body">
+            <p class="tag">Humanoids 2026 · Robot learning</p>
+            <h3>Robot-to-human handover with touch and compliance</h3>
+            <p>A VLA model fine-tuned on human demonstrations with RGB, proprioception and <em>temporally encoded</em> tactile feedback, coupled with a compliance controller on ergoCub. In a human-subject study the two components were complementary and clearly beat both ablations.</p>
+            <p class="links"><a href="https://arxiv.org/abs/2609.05282" target="_blank" rel="noopener">arXiv</a><a href="https://hsp-iit.github.io/temporal-tactile-bimanual-handover/" target="_blank" rel="noopener">Project page</a></p>
+          </div>
+        </article>
 
+        <article class="feature">
+          <a class="feature__media" href="https://openaccess.thecvf.com/content/CVPR2024/html/Rosasco_ConCon-Chi_Concept-Context_Chimera_Benchmark_for_Personalized_Vision-Language_Tasks_CVPR_2024_paper.html" target="_blank" rel="noopener">
+            <img src="./assets/images/concon-chi.jpg" alt="ConCon-Chi: chimeric objects photographed in many contexts, with text prompts" loading="lazy">
+          </a>
+          <div class="feature__body">
+            <p class="tag">CVPR 2024 · Vision-language</p>
+            <h3>ConCon-Chi: a benchmark for personalised vision-language models</h3>
+            <p>How do you teach CLIP-style models a concept they have never seen, and use it in new contexts? We built chimeric objects, photographed them in a large set of contexts, and released a benchmark for personalised text-to-image retrieval and generation.</p>
+            <p class="links"><a href="https://openaccess.thecvf.com/content/CVPR2024/html/Rosasco_ConCon-Chi_Concept-Context_Chimera_Benchmark_for_Personalized_Vision-Language_Tasks_CVPR_2024_paper.html" target="_blank" rel="noopener">Paper</a><a href="https://github.com/hsp-iit/concon-chi_benchmark" target="_blank" rel="noopener">Code</a><a href="https://doi.org/10.48557/QJ1166" target="_blank" rel="noopener">Dataset</a></p>
+          </div>
+        </article>
 
-  <!--
-    - custom js link
-  -->
-  <script src="./assets/js/script.js?v=2024011302" defer></script>
+        <article class="feature">
+          <a class="feature__media" href="https://github.com/steb6/ISBFSAR" target="_blank" rel="noopener">
+            <img src="./assets/images/ososskar.png" alt="One-shot open-set skeleton-based action recognition pipeline" loading="lazy">
+          </a>
+          <div class="feature__body">
+            <p class="tag">Humanoids 2022 · Action recognition</p>
+            <h3>Teach a robot a new action from one example</h3>
+            <p>A one-shot skeleton-based action recogniser with a discriminator that rejects actions outside the support set — new classes are added live, unknown actions are ignored. Shipped as an interactive, TensorRT-accelerated demo with gaze-based focus detection.</p>
+            <p class="links"><a href="https://ieeexplore.ieee.org/document/10000115" target="_blank" rel="noopener">IEEE</a><a href="https://arxiv.org/abs/2209.04288" target="_blank" rel="noopener">arXiv</a><a href="https://github.com/steb6/ISBFSAR" target="_blank" rel="noopener">Code</a></p>
+          </div>
+        </article>
 
-  <!--
-    - ionicon link
-  -->
-  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
-  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+        <article class="feature">
+          <a class="feature__media" href="https://ieeexplore.ieee.org/document/10731472" target="_blank" rel="noopener">
+            <img src="./assets/images/roman.jpg" alt="Dual-VCLIP zero-shot multi-label action recognition" loading="lazy">
+          </a>
+          <div class="feature__body">
+            <p class="tag">RO-MAN 2024 · Zero-shot learning</p>
+            <h3>Zero-shot multi-label action recognition for object-based tasks</h3>
+            <p>Dual-VCLIP learns just two prompts on top of a video-CLIP model to recognise several simultaneous actions, including unseen ones — and shows how verb-object splits bias what a robot learns for cooperative tasks.</p>
+            <p class="links"><a href="https://ieeexplore.ieee.org/document/10731472" target="_blank" rel="noopener">IEEE</a><a href="https://github.com/hsp-iit/DualVCLIP" target="_blank" rel="noopener">Code</a></p>
+          </div>
+        </article>
+      </div>
+    </section>
 
+    <!-- ============ PUBLICATIONS ============ -->
+    <section class="section wrap" id="publications">
+      <header class="section__head section__head--row">
+        <div>
+          <p class="eyebrow">04 — Publications</p>
+          <h2>All papers</h2>
+        </div>
+        <div class="filters" role="group" aria-label="Filter publications by topic">
+          <button type="button" class="chip is-active" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="chip" data-filter="robot" aria-pressed="false">Robot learning</button>
+          <button type="button" class="chip" data-filter="action" aria-pressed="false">Action recognition</button>
+          <button type="button" class="chip" data-filter="vl" aria-pressed="false">Vision-language</button>
+          <button type="button" class="chip" data-filter="3d" aria-pressed="false">3D</button>
+          <button type="button" class="chip" data-filter="music" aria-pressed="false">Music</button>
+        </div>
+      </header>
+
+      <ol class="pubs">
+        <li class="pub" data-tags="robot">
+          <div class="pub__year">2026</div>
+          <div class="pub__body">
+            <h3>Temporal Tactile Encoding and Compliance for Intent-Aware Robot-to-Human Bimanual Handover</h3>
+            <p class="pub__authors">Pasquale Marra, <b>Stefano Berti</b>, Gabriele M. Caddeo, Lorenzo Natale</p>
+            <p class="pub__venue"><span class="venue">Humanoids</span> IEEE-RAS International Conference on Humanoid Robots, 2026</p>
+            <details>
+              <summary>Abstract</summary>
+              <p>Robot-to-human handover requires the robot to infer when the person is ready to take the object and to release it safely and at the right time; vision alone cannot separate clear taking intent from accidental contact or weak grasps. The paper treats handover as a multimodal problem: a VLA model fine-tuned on human demonstrations with RGB, temporally encoded tactile feedback and proprioception, coupled with a compliance controller. A human-subject study against two baselines (no tactile feedback; tactile without compliance) shows the two components are complementary and substantially outperform the baselines.</p>
+            </details>
+            <p class="links"><a href="https://arxiv.org/abs/2609.05282" target="_blank" rel="noopener">arXiv</a><a href="https://hsp-iit.github.io/temporal-tactile-bimanual-handover/" target="_blank" rel="noopener">Project</a></p>
+          </div>
+        </li>
+
+        <li class="pub" data-tags="action">
+          <div class="pub__year">2026</div>
+          <div class="pub__body">
+            <h3>A Baseline Study and Benchmark for Few-Shot Open-Set Action Recognition with Feature Residual Discrimination</h3>
+            <p class="pub__authors"><b>Stefano Berti</b>, Giulia Pasquale, Lorenzo Natale</p>
+            <p class="pub__venue"><span class="venue">LNCS</span> Pattern Recognition, Lecture Notes in Computer Science, Springer, 2026</p>
+            <p class="links"><a href="https://doi.org/10.1007/978-3-032-31663-9_31" target="_blank" rel="noopener">Springer</a></p>
+          </div>
+        </li>
+
+        <li class="pub" data-tags="action vl robot">
+          <div class="pub__year">2026</div>
+          <div class="pub__body">
+            <h3>From Perception to Action: Data-Efficient and Open-Set Learning for Adaptive Human-Robot Interaction</h3>
+            <p class="pub__authors"><b>Stefano Berti</b></p>
+            <p class="pub__venue"><span class="venue venue--alt">PhD thesis</span> University of Genoa · Italian Institute of Technology, 2026</p>
+            <p class="links"><a href="https://doi.org/10.15167/berti-stefano_phd2026-07-27" target="_blank" rel="noopener">Thesis</a></p>
+          </div>
+        </li>
+
+        <li class="pub" data-tags="action vl">
+          <div class="pub__year">2024</div>
+          <div class="pub__body">
+            <h3>The Impact of Compositionality in Zero-shot Multi-label Action Recognition for Object-based Tasks</h3>
+            <p class="pub__authors">Carmela Calabrese, <b>Stefano Berti</b>, Giulia Pasquale, Lorenzo Natale</p>
+            <p class="pub__venue"><span class="venue">RO-MAN</span> IEEE International Conference on Robot and Human Interactive Communication, 2024</p>
+            <details>
+              <summary>Abstract</summary>
+              <p>Multi-label action recognition in videos is a significant challenge for robots that cooperate with humans in tasks involving objects; existing methods struggle with unseen actions or need extensive training data. We propose Dual-VCLIP, a unified approach for zero-shot multi-label action recognition that extends the zero-shot method VCLIP with DualCoOp, learning only two prompts at training time. On Charades, the method compares favourably with existing approaches on the full dataset and shows promising performance on unseen actions. We highlight the impact of verb-object class splits on performance and give insights into mitigating the resulting biases. Splits and code are public.</p>
+            </details>
+            <p class="links"><a href="https://ieeexplore.ieee.org/document/10731472" target="_blank" rel="noopener">IEEE</a><a href="https://github.com/hsp-iit/DualVCLIP" target="_blank" rel="noopener">Code</a></p>
+          </div>
+        </li>
+
+        <li class="pub" data-tags="vl">
+          <div class="pub__year">2024</div>
+          <div class="pub__body">
+            <h3>ConCon-Chi: Concept-Context Chimera Benchmark for Personalized Vision-Language Tasks</h3>
+            <p class="pub__authors">Andrea Rosasco, <b>Stefano Berti</b>, Giulia Pasquale, Damiano Malafronte, Shogo Sato, Hiroyuki Segawa, Tetsugo Inada, Lorenzo Natale</p>
+            <p class="pub__venue"><span class="venue">CVPR</span> IEEE/CVF Conference on Computer Vision and Pattern Recognition, 2024</p>
+            <details>
+              <summary>Abstract</summary>
+              <p>Vision-language models excel at open-vocabulary tasks, but it is unclear how to use them with specific or uncommon concepts. Personalised text-to-image retrieval and generation require learning a concept from a few images and then discriminating or generating it in arbitrary contexts. We identify learning new meanings and composing them with known ones as two key properties, show that existing benchmarks validate them only partially, and introduce ConCon-Chi: chimeric objects photographed across a large, varied set of contexts, combining contexts and concepts to assess compositionality. A thorough evaluation of state-of-the-art methods suggests where future work should focus.</p>
+            </details>
+            <p class="links"><a href="https://openaccess.thecvf.com/content/CVPR2024/html/Rosasco_ConCon-Chi_Concept-Context_Chimera_Benchmark_for_Personalized_Vision-Language_Tasks_CVPR_2024_paper.html" target="_blank" rel="noopener">Paper</a><a href="https://github.com/hsp-iit/concon-chi_benchmark" target="_blank" rel="noopener">Code</a><a href="https://doi.org/10.48557/QJ1166" target="_blank" rel="noopener">Dataset</a></p>
+          </div>
+        </li>
+
+        <li class="pub" data-tags="action">
+          <div class="pub__year">2022</div>
+          <div class="pub__body">
+            <h3>One-Shot Open-Set Skeleton-Based Action Recognition</h3>
+            <p class="pub__authors"><b>Stefano Berti</b>, Andrea Rosasco, Michele Colledanchise, Lorenzo Natale</p>
+            <p class="pub__venue"><span class="venue">Humanoids</span> IEEE-RAS International Conference on Humanoid Robots, 2022</p>
+            <details>
+              <summary>Abstract</summary>
+              <p>Humanoid robots need action recognition that lets new actions be added easily while "unknown" actions are identified and ignored. One-shot models need a single example per class but assume the action belongs to the support set; few-shot open-set solutions address this but only for static images, which cannot tell apart actions such as sitting down and standing up. We propose a one-shot model on skeleton sequences augmented with a discriminator that rejects unknown actions, trained end to end, with quantitative and qualitative analyses and real-world examples.</p>
+            </details>
+            <p class="links"><a href="https://ieeexplore.ieee.org/document/10000115" target="_blank" rel="noopener">IEEE</a><a href="https://arxiv.org/abs/2209.04288" target="_blank" rel="noopener">arXiv</a><a href="https://github.com/steb6/ISBFSAR" target="_blank" rel="noopener">Code</a></p>
+          </div>
+        </li>
+
+        <li class="pub" data-tags="3d robot">
+          <div class="pub__year">2022</div>
+          <div class="pub__body">
+            <h3>Towards Confidence-guided Shape Completion for Robotic Applications</h3>
+            <p class="pub__authors">Andrea Rosasco, <b>Stefano Berti</b>, Fabrizio Bottarel, Michele Colledanchise, Lorenzo Natale</p>
+            <p class="pub__venue"><span class="venue">Humanoids</span> IEEE-RAS International Conference on Humanoid Robots, 2022</p>
+            <details>
+              <summary>Abstract</summary>
+              <p>Robots often see only part of an object because of limited workspaces, clutter or self-occlusion. Most deep shape-completion methods output fixed-resolution voxel grids, too coarse for grasping and expensive to scale up. We propose a shape-completion method based on an implicit 3D representation that gives a confidence value for each reconstructed point, plus a gradient-based method to sample it at an arbitrary resolution chosen at inference time. We validate it against ground truth and inside a robotic grasping pipeline, comparing with a state-of-the-art approach.</p>
+            </details>
+            <p class="links"><a href="https://ieeexplore.ieee.org/document/10000218" target="_blank" rel="noopener">IEEE</a><a href="https://github.com/andrearosasco/hyperpcr" target="_blank" rel="noopener">Code</a></p>
+          </div>
+        </li>
+
+        <li class="pub" data-tags="music">
+          <div class="pub__year">2021</div>
+          <div class="pub__body">
+            <h3>Calliope — A Polyphonic Music Transformer</h3>
+            <p class="pub__authors">Andrea Valenti, <b>Stefano Berti</b>, Davide Bacciu</p>
+            <p class="pub__venue"><span class="venue">ESANN</span> European Symposium on Artificial Neural Networks, 2021</p>
+            <details>
+              <summary>Abstract</summary>
+              <p>The polyphonic nature of music makes deep-learning music modelling challenging, and the Transformer is a good fit for this kind of data. We present Calliope, a Transformer-based autoencoder for efficient modelling of multi-track sequences of polyphonic music, which improves the state of the art on musical sequence reconstruction and generation, with remarkably good results on long sequences.</p>
+            </details>
+            <p class="links"><a href="https://arxiv.org/abs/2107.05546" target="_blank" rel="noopener">arXiv</a><a href="https://github.com/steb6/Calliope" target="_blank" rel="noopener">Code</a><a href="#calliope">Listen ↓</a></p>
+          </div>
+        </li>
+      </ol>
+      <p class="note">Full and up-to-date list on <a href="https://scholar.google.com/citations?user=wJ_9K6UAAAAJ" target="_blank" rel="noopener">Google Scholar</a>.</p>
+    </section>
+
+    <!-- ============ PROJECTS ============ -->
+    <section class="section wrap" id="projects">
+      <header class="section__head">
+        <p class="eyebrow">05 — Open source</p>
+        <h2>Code you can run</h2>
+      </header>
+      <ul class="cards cards--3 repos">
+        <li class="card repo">
+          <a href="https://github.com/steb6/fast-metrabs" target="_blank" rel="noopener" class="repo__link">
+            <h3>fast-metrabs</h3>
+            <p>Real-time 3D human pose estimation from RGB: MeTRAbs with a YOLOv4 person detector, exported to ONNX and accelerated with TensorRT.</p>
+            <p class="repo__meta"><span>Python</span><span>TensorRT</span><span>ONNX</span></p>
+          </a>
+        </li>
+        <li class="card repo">
+          <a href="https://github.com/steb6/ISBFSAR" target="_blank" rel="noopener" class="repo__link">
+            <h3>ISBFSAR <span class="stars">★ 14</span></h3>
+            <p>Interactive one-shot open-set action recognition for HRI: pose, action and gaze-based focus modules, Dockerised for the robot.</p>
+            <p class="repo__meta"><span>Python</span><span>PyTorch</span><span>Docker</span></p>
+          </a>
+        </li>
+        <li class="card repo">
+          <a href="https://github.com/hsp-iit/concon-chi_benchmark" target="_blank" rel="noopener" class="repo__link">
+            <h3>ConCon-Chi benchmark</h3>
+            <p>Dataset and evaluation code for personalised text-to-image retrieval and generation (CVPR 2024).</p>
+            <p class="repo__meta"><span>Python</span><span>CLIP</span><span>Dataset</span></p>
+          </a>
+        </li>
+        <li class="card repo">
+          <a href="https://github.com/steb6/Calliope" target="_blank" rel="noopener" class="repo__link">
+            <h3>Calliope <span class="stars">★ 8</span></h3>
+            <p>Transformer autoencoder for multi-track polyphonic music: reconstruction, generation and latent interpolation.</p>
+            <p class="repo__meta"><span>Python</span><span>Transformers</span><span>MIDI</span></p>
+          </a>
+        </li>
+        <li class="card repo">
+          <a href="https://github.com/steb6/SafeCrossing" target="_blank" rel="noopener" class="repo__link">
+            <h3>SafeCrossing</h3>
+            <p>Video-based crossing-safety assessment with built-in labelling and evaluation, built during the ACVSS 2025 summer-school hackathon.</p>
+            <p class="repo__meta"><span>Python</span><span>Computer vision</span></p>
+          </a>
+        </li>
+        <li class="card repo">
+          <a href="https://github.com/steb6/ergocub-workspace" target="_blank" rel="noopener" class="repo__link">
+            <h3>ergocub-workspace</h3>
+            <p>Interactive explorer of ergoCub's reachable workspace with the torso fixed, built on ergocub-cartesian-control.</p>
+            <p class="repo__meta"><span>JavaScript</span><span>Robotics</span></p>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ============ SKILLS ============ -->
+    <section class="section wrap" id="skills">
+      <header class="section__head">
+        <p class="eyebrow">06 — Toolbox</p>
+        <h2>What I work with</h2>
+      </header>
+      <div class="skills">
+        <div class="skill-group">
+          <h3>Machine learning</h3>
+          <ul class="tags"><li>PyTorch</li><li>Transformers</li><li>Vision-language models</li><li>VLA fine-tuning</li><li>Imitation learning</li><li>Few-shot &amp; open-set</li><li>Pandas</li></ul>
+        </div>
+        <div class="skill-group">
+          <h3>Vision &amp; robotics</h3>
+          <ul class="tags"><li>3D human pose</li><li>Action recognition</li><li>OpenCV</li><li>RealSense</li><li>Teleoperation data</li><li>Tactile sensing</li><li>Rerun</li></ul>
+        </div>
+        <div class="skill-group">
+          <h3>Deployment &amp; infra</h3>
+          <ul class="tags"><li>TensorRT</li><li>ONNX</li><li>Docker</li><li>SLURM</li><li>Conda</li><li>Git</li><li>Linux</li></ul>
+        </div>
+        <div class="skill-group">
+          <h3>Beyond the code</h3>
+          <ul class="tags"><li>Italian — native</li><li>English — C2</li><li>Human-subject studies</li><li>Teaching &amp; mentoring</li></ul>
+          <p class="small">Attended ECCV 2024 · CVPR 2024 · ICRA 2023 · Humanoids 2022 · ESANN 2021</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CALLIOPE DEMO ============ -->
+    <section class="section wrap" id="calliope">
+      <header class="section__head">
+        <p class="eyebrow">07 — Side quest</p>
+        <h2>Listen to Calliope</h2>
+        <p class="section__sub">My MSc thesis, before robotics: a Transformer autoencoder for multi-track music. Below are original songs next to the model's reconstructions, new samples, and interpolations between songs.</p>
+      </header>
+
+      <div class="demo" data-midi-root>
+        <div class="tabs" role="tablist" aria-label="Calliope demos">
+          <button role="tab" id="tab-rec" aria-controls="panel-rec" aria-selected="true" class="tab">Reconstruction</button>
+          <button role="tab" id="tab-gen" aria-controls="panel-gen" aria-selected="false" class="tab" tabindex="-1">Generation</button>
+          <button role="tab" id="tab-int" aria-controls="panel-int" aria-selected="false" class="tab" tabindex="-1">Interpolation</button>
+          <button role="tab" id="tab-16" aria-controls="panel-16" aria-selected="false" class="tab" tabindex="-1">16 bars</button>
+        </div>
+
+        <div role="tabpanel" id="panel-rec" aria-labelledby="tab-rec" class="panel">
+          <p class="panel__hint">Original song next to what the autoencoder reconstructs from its latent code.</p>
+          <div class="pair-select" role="group" aria-label="Choose example">
+            <button type="button" class="chip is-active" data-pair="">Example 1</button>
+            <button type="button" class="chip" data-pair="_1">Example 2</button>
+            <button type="button" class="chip" data-pair="_2">Example 3</button>
+            <button type="button" class="chip" data-pair="_3">Example 4</button>
+          </div>
+          <div class="pair">
+            <div class="player"><p class="player__label">Original</p><div class="midi-slot" data-src="./assets/audio/REC_original.mid" id="rec-orig"></div></div>
+            <div class="player"><p class="player__label">Reconstructed</p><div class="midi-slot" data-src="./assets/audio/REC_reconstructed.mid" id="rec-recon"></div></div>
+          </div>
+        </div>
+
+        <div role="tabpanel" id="panel-gen" aria-labelledby="tab-gen" class="panel" hidden>
+          <p class="panel__hint">100 two-bar songs sampled from the latent space. Step through them or pick one at random.</p>
+          <div class="stepper">
+            <button type="button" class="btn btn--sm" data-gen="-1" aria-label="Previous sample">←</button>
+            <span class="stepper__count" id="gen-count" aria-live="polite">Sample 1 / 100</span>
+            <button type="button" class="btn btn--sm" data-gen="1" aria-label="Next sample">→</button>
+            <button type="button" class="btn btn--sm" data-gen="rand">Random</button>
+          </div>
+          <div class="player"><div class="midi-slot" data-src="./assets/audio/gen2/GEN_generated_0.mid" id="gen-slot"></div></div>
+        </div>
+
+        <div role="tabpanel" id="panel-int" aria-labelledby="tab-int" class="panel" hidden>
+          <p class="panel__hint">Walking in a straight line between two songs in latent space.</p>
+          <div class="pair-select" role="group" aria-label="Choose interpolation">
+            <button type="button" class="chip is-active" data-int="1">Path 1</button>
+            <button type="button" class="chip" data-int="2">Path 2</button>
+            <button type="button" class="chip" data-int="3">Path 3</button>
+            <button type="button" class="chip" data-int="4">Path 4</button>
+          </div>
+          <div class="player"><div class="midi-slot" data-src="./assets/audio/2bar_int_1.mid" id="int-slot"></div></div>
+        </div>
+
+        <div role="tabpanel" id="panel-16" aria-labelledby="tab-16" class="panel" hidden>
+          <p class="panel__hint">A full 16-bar piece, rendered to audio: original and reconstruction.</p>
+          <div class="pair">
+            <div class="player"><p class="player__label">Original</p><audio controls preload="none" src="./assets/audio/16-bar-original.wav"></audio></div>
+            <div class="player"><p class="player__label">Reconstructed</p><audio controls preload="none" src="./assets/audio/16-bar-reconstructed.wav"></audio></div>
+          </div>
+        </div>
+        <p class="demo__status" id="midi-status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="section wrap" id="contact">
+      <div class="contact">
+        <div>
+          <p class="eyebrow">08 — Contact</p>
+          <h2>Building robots that work with people? Let's talk.</h2>
+          <p>I'm interested in roles in robot learning, perception and embodied AI — research or applied, in industry or in a lab that ships. The fastest way to reach me is email.</p>
+        </div>
+        <div class="contact__actions">
+          <a class="btn btn--primary btn--lg" href="mailto:berti.ste@hotmail.it">berti.ste@hotmail.it</a>
+          <button class="btn btn--lg" type="button" id="copy-email" data-email="berti.ste@hotmail.it">Copy address</button>
+          <ul class="socials">
+            <li><a href="https://www.linkedin.com/in/stefano-berti-720217128/" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href="https://github.com/steb6" target="_blank" rel="noopener">GitHub</a></li>
+            <li><a href="https://scholar.google.com/citations?user=wJ_9K6UAAAAJ" target="_blank" rel="noopener">Scholar</a></li>
+            <li><a href="https://www.iit.it/it/people-details/-/people/stefano-berti" target="_blank" rel="noopener">IIT profile</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer wrap">
+    <p>© 2026 Stefano Berti · Genoa, Italy</p>
+    <p><a href="#top">Back to top ↑</a></p>
+  </footer>
+
+  <script src="./assets/js/main.js?v=20261130" defer></script>
 </body>
-
 </html>

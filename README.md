@@ -1,44 +1,29 @@
-# vCard - Personal portfolio
+# steb6.github.io
 
-![GitHub repo size](https://img.shields.io/github/repo-size/codewithsadee/vcard-personal-portfolio)
-![GitHub stars](https://img.shields.io/github/stars/codewithsadee/vcard-personal-portfolio?style=social)
-![GitHub forks](https://img.shields.io/github/forks/codewithsadee/vcard-personal-portfolio?style=social)
-[![Twitter Follow](https://img.shields.io/twitter/follow/codewithsadee_?style=social)](https://twitter.com/intent/follow?screen_name=codewithsadee_)
-[![YouTube Video Views](https://img.shields.io/youtube/views/SoxmIlgf2zM?style=social)](https://youtu.be/SoxmIlgf2zM)
+Personal website of **Stefano Berti**: robot learning and computer vision researcher at the
+Italian Institute of Technology (IIT). Live at <https://steb6.github.io>.
 
-vCard is a fully responsive personal portfolio website, responsive for all devices, built using HTML, CSS, and JavaScript.
+Plain HTML, CSS and JavaScript, with no build step. GitHub Pages serves the `master` branch as it is.
 
-## Demo
-
-![vCard Desktop Demo](./website-demo-image/desktop.png "Desktop Demo")
-![vCard Mobile Demo](./website-demo-image/mobile.png "Mobile Demo")
-
-## Prerequisites
-
-Before you begin, ensure you have met the following requirements:
-
-* [Git](https://git-scm.com/downloads "Download Git") must be installed on your operating system.
-
-## Installing vCard
-
-To install **vCard**, follow these steps:
-
-Linux and macOS:
-
-```bash
-sudo git clone https://github.com/codewithsadee/vcard-personal-portfolio.git
+```
+index.html            all content (about, experience, research, publications, projects, Calliope demo)
+assets/css/main.css   styles, light/dark theme tokens, print stylesheet
+assets/js/main.js     theme toggle, nav, publication filters, lazy-loaded MIDI demo
+assets/images/        photos and paper figures
+assets/audio/         Calliope MIDI/WAV samples
 ```
 
-Windows:
+## Run locally
 
 ```bash
-git clone https://github.com/codewithsadee/vcard-personal-portfolio.git
+python3 -m http.server 8000
+# open http://localhost:8000
 ```
 
-## Contact
+## Update
 
-If you want to contact me you can reach me at [Twitter](https://www.x.com/codewithsadee_).
-
-## License
-
-MIT
+- **New paper:** copy a `<li class="pub">` block in `index.html` and set `data-tags` to one or more of
+  `robot action vl 3d music`. These tags drive the filter chips.
+- **Availability pill:** the "Open to new opportunities" line sits at the top of the hero. Delete the
+  `<p class="pill">` element to hide it.
+- **Print / PDF:** printing the page gives a compact CV: it hides navigation, the photo, projects and the demo.
