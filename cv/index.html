@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stefano Berti · CV</title>
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <style>
+    /* One A4 page. Source of assets/cv/StefanoBerti_CV.pdf (see README). */
+    @page { size: A4; margin: 0; }
+    :root {
+      --ink: #0d0f12; --ink-2: #333a44; --muted: #69717d; --line: #dfe2e7;
+      --accent: #2f5bff; --soft: #eef2ff; --side: #f5f6f8;
+      --sans: "Inter Tight", "Segoe UI", system-ui, sans-serif;
+      --mono: "JetBrains Mono", Consolas, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { background: #e9eaed; }
+    body {
+      font: 400 8.8pt/1.4 var(--sans); color: var(--ink);
+      -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    }
+    a { color: inherit; text-decoration: none; }
+    .page {
+      width: 210mm; height: 297mm; margin: 0 auto; background: #fff; overflow: hidden;
+      display: grid; grid-template-rows: auto 1fr;
+    }
+    @media screen { .page { margin: 24px auto; box-shadow: 0 6px 30px rgba(0,0,0,.12); } }
+
+    /* header */
+    .head { display: grid; grid-template-columns: 24mm 1fr; gap: 6mm; align-items: center; padding: 9mm 13mm 6mm; border-bottom: 1px solid var(--line); }
+    .head img { width: 24mm; height: 24mm; border-radius: 50%; object-fit: cover; object-position: 50% 40%; }
+    h1 { font-size: 24pt; line-height: 1; font-weight: 700; letter-spacing: -.02em; }
+    h1 span { font-weight: 400; color: var(--muted); font-size: 15pt; letter-spacing: 0; }
+    .role { margin-top: 2.2mm; font-size: 11.2pt; font-weight: 500; color: var(--accent); }
+    .contact { margin-top: 2.6mm; display: flex; flex-wrap: wrap; gap: 1mm 4.2mm; font-size: 8.4pt; color: var(--ink-2); }
+    .contact a { border-bottom: 1px solid var(--line); }
+
+    /* body */
+    .cols { display: grid; grid-template-columns: 1fr 58mm; }
+    .main { padding: 5.5mm 7mm 8mm 13mm; }
+    .side { padding: 5.5mm 9mm 8mm 6mm; background: var(--side); }
+    h2 {
+      font: 500 7.6pt/1 var(--mono); letter-spacing: .09em; text-transform: uppercase; color: var(--accent);
+      margin: 0 0 2.4mm; padding-bottom: 1.4mm; border-bottom: 1px solid var(--line);
+    }
+    section + section { margin-top: 5mm; }
+    .profile { color: var(--ink-2); }
+
+    .item { display: grid; grid-template-columns: 18.5mm 1fr; gap: 0 2.5mm; }
+    .item + .item { margin-top: 2.6mm; }
+    .when { font: 500 7.6pt/1.6 var(--mono); color: var(--muted); white-space: nowrap; }
+    .item h3 { font-size: 9.6pt; font-weight: 600; line-height: 1.3; }
+    .org { color: var(--muted); font-size: 8.5pt; }
+    .item p, .item li { color: var(--ink-2); }
+    .item ul { margin-top: 1mm; padding-left: 3.4mm; }
+    .item li { margin-top: .6mm; }
+    .item li::marker { color: var(--accent); }
+    em { font-style: italic; }
+
+    .pubs { list-style: none; }
+    .pubs li + li { margin-top: 1.6mm; }
+    .pubs .t { font-weight: 600; color: var(--ink); }
+    .pubs .a { color: var(--ink-2); }
+    .pubs b { font-weight: 600; color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 1.5px; }
+    .venue { display: inline-block; font: 500 7pt/1 var(--mono); color: var(--accent); background: var(--soft); padding: .7mm 1.2mm; border-radius: 1mm; margin-right: 1mm; }
+
+    .side h3 { font-size: 8.4pt; font-weight: 600; margin-top: 2.2mm; }
+    .side h2 + h3 { margin-top: 0; }
+    .side p { color: var(--ink-2); }
+    .tags { list-style: none; margin-top: .4mm; color: var(--ink-2); }
+    .tags li { display: inline; }
+    .tags li + li::before { content: " · "; color: var(--accent); }
+    .list li > span:last-child { white-space: nowrap; }
+    .edu + .edu { margin-top: 2mm; }
+    .edu .y { font: 500 7.4pt/1.4 var(--mono); color: var(--muted); }
+    .side .edu h3 { margin-top: .2mm; }
+    .list { list-style: none; }
+    .list li { display: flex; gap: 2mm; }
+    .list li + li { margin-top: .9mm; }
+    .list .y { font: 500 7.6pt/1.55 var(--mono); color: var(--muted); min-width: 8.5mm; }
+    .repos { display: grid; grid-template-columns: 1fr 1fr; gap: 1.8mm 5mm; }
+    .repo { display: block; }
+    .repo strong { font-weight: 600; }
+    .repo span { display: block; color: var(--ink-2); }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <header class="head">
+    <img src="../assets/images/my-avatar.jpg" alt="Stefano Berti">
+    <div>
+      <h1>Stefano Berti <span>PhD</span></h1>
+      <p class="role">Postdoctoral Researcher · Robot Learning &amp; Perception</p>
+      <p class="contact">
+        <a href="mailto:berti.ste@hotmail.it">berti.ste@hotmail.it</a>
+        <a href="https://steb6.github.io">steb6.github.io</a>
+        <a href="https://github.com/steb6">github.com/steb6</a>
+        <a href="https://www.linkedin.com/in/stefano-berti-720217128/">LinkedIn</a>
+        <a href="https://scholar.google.com/citations?user=wJ_9K6UAAAAJ">Google Scholar</a>
+        <span>Genoa, Italy</span>
+      </p>
+    </div>
+  </header>
+
+  <div class="cols">
+    <div class="main">
+
+      <section>
+        <h2>Profile</h2>
+        <p class="profile">
+          Robot learning and computer vision researcher at the Italian Institute of Technology. My PhD was about
+          recognising human actions from little data (few-shot and open-set learning), tested in live demos on the
+          iCub and ergoCub humanoids. As a postdoc I also work on imitation learning and tactile sensing.
+          I take methods from the paper to the robot: real-time pipelines, TensorRT, Docker, on-board inference.
+        </p>
+      </section>
+
+      <section>
+        <h2>Experience</h2>
+        <div class="item">
+          <div class="when">2026 - now</div>
+          <div>
+            <h3>Postdoctoral Researcher</h3>
+            <p class="org">Italian Institute of Technology (IIT) · Humanoid Sensing and Perception · Genoa</p>
+            <ul>
+              <li>Imitation learning from teleoperated demonstrations on R1, ergoCub and Franka Panda, including fine-tuning of vision-language-action (VLA) models.</li>
+              <li>Touch and proprioception as policy inputs for physical human-robot interaction, e.g. a robot-to-human handover on ergoCub evaluated in a human-subject study (Humanoids 2026).</li>
+            </ul>
+          </div>
+        </div>
+        <div class="item">
+          <div class="when">2022 - 2026</div>
+          <div>
+            <h3>PhD Researcher</h3>
+            <p class="org">Italian Institute of Technology (IIT) · Humanoid Sensing and Perception · Genoa</p>
+            <p>Thesis: <em>From Perception to Action: Data-Efficient and Open-Set Learning for Adaptive Human-Robot Interaction</em></p>
+            <ul>
+              <li>One-shot open-set skeleton-based action recognition: new actions added from a single example, unknown actions rejected (Humanoids 2022); benchmark for few-shot open-set action recognition (LNCS 2026).</li>
+              <li>Interactive demos on iCub and ergoCub: real-time 3D human pose with TensorRT, gaze-based focus detection, Docker deployment on the robot.</li>
+              <li>Vision-language models: ConCon-Chi benchmark for personalised VLMs (CVPR 2024), zero-shot multi-label action recognition (RO-MAN 2024).</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Publications</h2>
+        <ol class="pubs">
+          <li><p><span class="venue">Humanoids 2026</span><span class="t">Temporal Tactile Encoding and Compliance for Intent-Aware Robot-to-Human Bimanual Handover.</span> <span class="a">P. Marra, <b>S. Berti</b>, G. M. Caddeo, L. Natale.</span></p></li>
+          <li><p><span class="venue">LNCS 2026</span><span class="t">A Baseline Study and Benchmark for Few-Shot Open-Set Action Recognition with Feature Residual Discrimination.</span> <span class="a"><b>S. Berti</b>, G. Pasquale, L. Natale. Pattern Recognition, Springer.</span></p></li>
+          <li><p><span class="venue">CVPR 2024</span><span class="t">ConCon-Chi: Concept-Context Chimera Benchmark for Personalized Vision-Language Tasks.</span> <span class="a">A. Rosasco, <b>S. Berti</b>, G. Pasquale, D. Malafronte, S. Sato, H. Segawa, T. Inada, L. Natale.</span></p></li>
+          <li><p><span class="venue">RO-MAN 2024</span><span class="t">The Impact of Compositionality in Zero-shot Multi-label Action Recognition for Object-based Tasks.</span> <span class="a">C. Calabrese, <b>S. Berti</b>, G. Pasquale, L. Natale.</span></p></li>
+          <li><p><span class="venue">Humanoids 2022</span><span class="t">One-Shot Open-Set Skeleton-Based Action Recognition.</span> <span class="a"><b>S. Berti</b>, A. Rosasco, M. Colledanchise, L. Natale.</span></p></li>
+          <li><p><span class="venue">Humanoids 2022</span><span class="t">Towards Confidence-guided Shape Completion for Robotic Applications.</span> <span class="a">A. Rosasco, <b>S. Berti</b>, F. Bottarel, M. Colledanchise, L. Natale.</span></p></li>
+          <li><p><span class="venue">ESANN 2021</span><span class="t">Calliope: A Polyphonic Music Transformer.</span> <span class="a">A. Valenti, <b>S. Berti</b>, D. Bacciu.</span></p></li>
+        </ol>
+      </section>
+
+      <section>
+        <h2>Open source</h2>
+        <div class="repos">
+          <a class="repo" href="https://github.com/steb6/fast-metrabs"><strong>fast-metrabs</strong><span>Real-time 3D human pose from RGB with TensorRT.</span></a>
+          <a class="repo" href="https://github.com/steb6/ISBFSAR"><strong>ISBFSAR</strong><span>Interactive one-shot open-set action recognition.</span></a>
+          <a class="repo" href="https://github.com/hsp-iit/concon-chi_benchmark"><strong>ConCon-Chi</strong><span>Benchmark for personalised vision-language models.</span></a>
+          <a class="repo" href="https://github.com/steb6/Calliope"><strong>Calliope</strong><span>Transformer autoencoder for multi-track music.</span></a>
+        </div>
+      </section>
+
+    </div>
+
+    <aside class="side">
+      <section>
+        <h2>Education</h2>
+        <div class="edu">
+          <p class="y">2022 - 2026</p>
+          <h3>PhD in Robotics</h3>
+          <p>IIT · University of Genoa</p>
+        </div>
+        <div class="edu">
+          <p class="y">2018 - 2021</p>
+          <h3>MSc in Artificial Intelligence</h3>
+          <p>University of Pisa. On time, top marks. Thesis on music generation with Transformers (ESANN 2021).</p>
+        </div>
+        <div class="edu">
+          <p class="y">2015 - 2018</p>
+          <h3>BSc in Computer Science</h3>
+          <p>University of Genoa. On time, top marks with honours.</p>
+        </div>
+      </section>
+
+      <section>
+        <h2>Skills</h2>
+        <h3>Machine learning</h3>
+        <ul class="tags"><li>PyTorch</li><li>Transformers</li><li>VLMs</li><li>VLA fine-tuning</li><li>Imitation learning</li><li>Few-shot &amp; open-set</li><li>Pandas</li></ul>
+        <h3>Vision &amp; robotics</h3>
+        <ul class="tags"><li>3D human pose</li><li>Action recognition</li><li>OpenCV</li><li>Tactile sensing</li><li>Teleoperation data</li><li>Rerun</li></ul>
+        <h3>Deployment &amp; tools</h3>
+        <ul class="tags"><li>TensorRT</li><li>ONNX</li><li>Docker</li><li>SLURM</li><li>Conda</li><li>Git</li><li>Linux</li></ul>
+        <h3>Robots</h3>
+        <ul class="tags"><li>iCub</li><li>ergoCub</li><li>R1</li><li>Franka&nbsp;Panda</li></ul>
+      </section>
+
+      <section>
+        <h2>Languages</h2>
+        <ul class="list">
+          <li><span class="y">IT</span><span>Italian, native</span></li>
+          <li><span class="y">EN</span><span>English, C2</span></li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Events attended</h2>
+        <ul class="list">
+          <li><span class="y">2025</span><span>ACVSS summer school</span></li>
+          <li><span class="y">2024</span><span>3CVS summer school</span></li>
+          <li><span class="y">2024</span><span>ECCV, CVPR</span></li>
+          <li><span class="y">2023</span><span>ICRA</span></li>
+          <li><span class="y">2022</span><span>Humanoids</span></li>
+          <li><span class="y">2021</span><span>ESANN</span></li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Outside work</h2>
+        <p>Piano, guitar, climbing, football.</p>
+      </section>
+    </aside>
+  </div>
+</div>
+</body>
+</html>

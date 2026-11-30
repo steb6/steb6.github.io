@@ -24,6 +24,14 @@ python3 -m http.server 8000
 
 - **New paper:** copy a `<li class="pub">` block in `index.html` and set `data-tags` to one or more of
   `robot action vl 3d music`. These tags drive the filter chips.
-- **Availability pill:** the "Open to new opportunities" line sits at the top of the hero. Delete the
-  `<p class="pill">` element to hide it.
+- **Status pill:** the small "Postdoc at IIT · Genoa, Italy" line at the top of the hero (`<p class="pill">`).
+- **CV:** the one-page CV is written in `cv/index.html` and exported to `assets/cv/StefanoBerti_CV.pdf`.
+  After you edit it, export it again from the repo folder with:
+
+  ```bash
+  "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe" --headless --disable-gpu \
+    --no-pdf-header-footer --print-to-pdf="assets/cv/StefanoBerti_CV.pdf" "file:///$(pwd)/cv/index.html"
+  ```
+
+  Then check that the PDF is still a single page.
 - **Print / PDF:** printing the page gives a compact CV: it hides navigation, the photo, projects and the demo.
