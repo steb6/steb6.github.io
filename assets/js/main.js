@@ -1,4 +1,4 @@
-/* Stefano Berti — site behaviour. No dependencies; the MIDI player libraries
+/* Stefano Berti, site behaviour. No dependencies; the MIDI player libraries
    are loaded lazily, only when the Calliope section comes into view. */
 (function () {
   "use strict";
@@ -237,22 +237,15 @@
     });
   });
 
-  /* generation explorer: samples 0..99 */
-  var gen = 0, GEN_N = 100;
-  var genCount = $("#gen-count");
-  $$("[data-gen]", demo).forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      var v = btn.getAttribute("data-gen");
-      if (v === "rand") {
-        var r = gen;
-        while (r === gen) r = Math.floor(Math.random() * GEN_N);
-        gen = r;
-      } else {
-        gen = (gen + parseInt(v, 10) + GEN_N) % GEN_N;
-      }
-      stopAll();
-      genCount.textContent = "Sample " + (gen + 1) + " / " + GEN_N;
-      renderSlot($("#gen-slot"), "./assets/audio/gen2/GEN_generated_" + gen + ".mid");
+  /* only one song plays at a time */
+  demo.addEventListener("start", function (e) {
+    $$("midi-player", demo).forEach(function (p) { if (p !== e.target) { try { if (p.playing) p.stop(); } catch (err) {} } });
+    $$("audio", demo).forEach(function (a) { a.pause(); });
+  });
+  $$("audio", demo).forEach(function (a) {
+    a.addEventListener("play", function () {
+      $$("midi-player", demo).forEach(function (p) { try { if (p.playing) p.stop(); } catch (err) {} });
+      $$("audio", demo).forEach(function (o) { if (o !== a) o.pause(); });
     });
   });
 })();
