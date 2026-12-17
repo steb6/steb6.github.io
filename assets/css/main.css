@@ -406,3 +406,21 @@ button { font: inherit; color: inherit; }
   .socials a::after { content: " (" attr(href) ")"; font-size: 8pt; }
   a { text-decoration: none; }
 }
+
+/* Public demos and media */
+.media-eyebrow {font:500 11px/1.5 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin-bottom:10px}
+.media-stats {display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);margin:28px 0 40px;overflow:hidden}
+.media-stats div {padding:24px;border-right:1px solid var(--line)}
+.media-stats strong {display:block;font-size:clamp(24px,3vw,42px);letter-spacing:-.05em;line-height:1.2;color:var(--accent)}
+.media-stats span {display:block;color:var(--muted);font-size:13px;margin-top:8px}
+.media-heading {font-size:22px;margin:36px 0 18px}.media-grid {display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.media-card {border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--surface);box-shadow:var(--shadow)}
+.media-visual {display:flex;position:relative;aspect-ratio:16/9;align-items:center;justify-content:center;background:var(--accent-soft);overflow:hidden}
+.media-visual img {width:100%;height:100%;object-fit:cover}.media-wordmark {font-size:32px;font-weight:700;letter-spacing:-.04em;color:var(--accent)}
+.media-time {position:absolute;bottom:12px;right:12px;background:var(--ink);color:var(--bg);border-radius:5px;padding:4px 9px;font:12px var(--mono)}
+.media-copy {padding:20px}.media-copy h4,.media-events h4 {font-size:18px;margin:0 0 10px}.media-copy p:last-child,.media-events p:last-child {color:var(--muted);font-size:14px;margin:0}
+.media-note {font-size:13px;color:var(--muted);margin:16px 0}.media-events {display:grid;grid-template-columns:repeat(3,1fr);gap:24px}.media-events article {border-top:2px solid var(--accent);padding-top:16px}
+.media-chips {list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:10px}.media-chips li {border:1px solid var(--line);border-radius:8px;padding:10px 14px;background:var(--surface);font-size:14px}
+.media-coverage {border-left:3px solid var(--line);padding-left:20px;margin-top:32px;color:var(--muted)}.media-coverage h3 {font-size:15px}.media-coverage p {font-size:14px}
+@media(max-width:800px){.media-grid,.media-events {grid-template-columns:repeat(2,1fr)}.media-stats {grid-template-columns:repeat(2,1fr)}}
+@media(max-width:500px){.media-grid,.media-events {grid-template-columns:1fr}.media-stats div {padding:16px}.media-chips li {font-size:12px}}
