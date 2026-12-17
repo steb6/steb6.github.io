@@ -35,3 +35,11 @@ python3 -m http.server 8000
 
   Then check that the PDF is still a single page.
 - **Print / PDF:** printing the page gives a compact CV: it hides navigation, the photo, projects and the demo.
+
+## PDF fallback in restricted environments
+
+`python scripts/build_cv.py` (PyMuPDF required) preserves the original one-page
+CV artwork from `cv/StefanoBerti_CV_base.pdf`, scales it to 86%, and adds the compact
+Public Demos & Media block with clickable links. This is the generator used for
+the current PDF when Chromium could not run. `cv/index.html` also contains the
+new section; a future browser export should be checked for clipping before use.
